@@ -1,0 +1,61 @@
+<button onclick="toggleGrid()" id="grid-toggle-btn" class="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center justify-center transition" title="Toggle Grid Lines">
+            <i class="fa-solid fa-border-all"></i>
+          </button>
+        </div>
+
+        <!-- Render Canvas element -->
+        <div class="relative flex-1 w-full h-full bg-slate-950 rounded-xl overflow-hidden border border-slate-800/80 cursor-grab active:cursor-grabbing">
+          <canvas id="graph-canvas" class="w-full h-full block"></canvas>
+          
+          <!-- Limit handles directly on visual canvas -->
+          <div id="drag-a-indicator" class="absolute pointer-events-none hidden" style="left: 0; bottom: 0;">
+            <div class="relative flex flex-col items-center">
+              <span class="bg-indigo-500 text-white font-mono text-[9px] px-1.5 py-0.5 rounded-md shadow-lg -translate-y-6 select-none font-bold">a</span>
+              <div class="w-4 h-4 rounded-full bg-indigo-500 border-2 border-white shadow-lg cursor-ew-resize pointer-events-auto flex items-center justify-center relative">
+                <span class="absolute w-4 h-4 rounded-full bg-indigo-500 handle-ripple"></span>
+              </div>
+            </div>
+          </div>
+          <div id="drag-b-indicator" class="absolute pointer-events-none hidden" style="left: 0; bottom: 0;">
+            <div class="relative flex flex-col items-center">
+              <span class="bg-rose-500 text-white font-mono text-[9px] px-1.5 py-0.5 rounded-md shadow-lg -translate-y-6 select-none font-bold">b</span>
+              <div class="w-4 h-4 rounded-full bg-rose-500 border-2 border-white shadow-lg cursor-ew-resize pointer-events-auto flex items-center justify-center relative">
+                <span class="absolute w-4 h-4 rounded-full bg-rose-500 handle-ripple"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom tips -->
+        <p class="text-[10px] text-slate-500 mt-2 text-center flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-circle-info"></i>
+          <span>Drag the canvas to pan. Scroll with mouse wheel to zoom. Click and drag the <span class="text-indigo-400 font-bold">a</span> & <span class="text-rose-400 font-bold">b</span> markers to slide integration limits!</span>
+        </p>
+      </div>
+
+      <!-- Real-time Calculations Card -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        
+        <!-- Live math representation -->
+        <div class="md:col-span-5 flex flex-col gap-2">
+          <h3 class="text-xs font-semibold text-slate-400 tracking-wider uppercase">Active Mathematical Expression</h3>
+          <div id="latex-integral-display" class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex items-center justify-center min-h-[70px] overflow-x-auto text-lg">
+            <!-- Render math equations inside dynamically -->
+          </div>
+        </div>
+
+        <!-- Metric Values -->
+        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <!-- Metric 1: Approximated value -->
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800 flex flex-col">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Calculated Area
+            </span>
+            <span id="calculated-val" class="text-xl font-bold font-mono text-white mt-1">---</span>
+            <span id="calculated-method-tag" class="text-[9px] text-slate-500 font-medium truncate mt-0.5">Left Riemann</span>
+          </div>
+
+          <!-- Metric 2: Exact numerical integral -->
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800 flex flex-col">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide flex items-center gap-1">
+              <span class="w-1.5 h-1.
